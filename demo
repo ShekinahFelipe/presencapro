@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PresençaPro</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+body{margin:0;font-family:'Poppins',sans-serif;background:#f6f7f8;}
+button{transition:all .2s ease;cursor:pointer;}
+button:hover{transform:translateY(-2px);opacity:.95}
+
+/* NAV */
+#mainNav{display:flex;justify-content:space-between;padding:14px 20px;background:#fff;border-bottom:1px solid #eee;position:sticky;top:0;z-index:10}
+.nav-logo{font-weight:800}
+.nav-cta{background:#2F4F3F;color:#fff;border:none;padding:10px 18px;border-radius:10px}
+
+/* HERO */
+.hero{padding:80px 20px;text-align:center;background:#fff}
+.hero h1{font-size:32px}
+.hero-sub{color:#555}
+.hero-proof{margin-top:14px;font-size:12px;color:#666;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+
+/* CTA */
+.cta-strip{background:#2F4F3F;color:#fff;padding:40px 20px;text-align:center;border-radius:20px;margin:40px 20px}
+.btn-light{background:#fff;color:#2F4F3F;border:none;padding:12px 20px;border-radius:10px;font-weight:700}
+
+/* GRID */
+.demos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;padding:20px}
+.demo-card{background:#fff;border-radius:14px;overflow:hidden;cursor:pointer;border:1px solid #eee}
+.demo-card-img{height:120px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:40px}
+.demo-card-body{padding:12px}
+
+/* PAGES */
+.page{display:none}
+.page.active{display:block}
+</style>
+</head>
+
+<body>
+
+<nav id="mainNav">
+  <div class="nav-logo">Presença<span style="color:#4F6F52;">Pro</span></div>
+  <button class="nav-cta" onclick="openWhatsapp()">🚀 Quero mais clientes</button>
+</nav>
+
+<div class="page active" id="page-home">
+
+<section class="hero">
+  <h1>
+    Seu negócio pode estar <em>perdendo clientes todos os dias</em>.<br>
+    Nós resolvemos isso.
+  </h1>
+
+  <p class="hero-sub">
+    Um sistema simples que transforma visitantes em pedidos automaticamente.
+  </p>
+
+  <div class="hero-proof">
+    <span>+120 negócios atendidos</span>
+    <span>•</span>
+    <span>+300% mais pedidos</span>
+    <span>•</span>
+    <span>Resultados em poucos dias</span>
+  </div>
+
+  <div style="margin-top:20px;">
+    <button class="nav-cta" onclick="openWhatsapp()">Quero isso no meu negócio</button>
+  </div>
+</section>
+<section>
+  <h2 style="text-align:center;">Demonstrações</h2>
+  <div class="demos-grid" id="demosGrid"></div>
+</section>
+
+<section>
+  <h2 style="text-align:center;">Sem isso vs Com isso</h2>
+  <div class="demos-grid">
+    <div class="demo-card">
+      <div class="demo-card-body">
+        <h3>❌ Sem estrutura</h3>
+        <p>Cliente entra e não entende nada.</p>
+      </div>
+    </div>
+
+    <div class="demo-card">
+      <div class="demo-card-body">
+        <h3>✅ Com nosso sistema</h3>
+        <p>Cliente entra e já faz pedido.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-strip">
+  <h2>Pronto pra vender mais?</h2>
+  <p>Receba uma proposta personalizada agora</p>
+
+  <button class="btn-light" onclick="openWhatsapp()">
+    💬 Quero aplicar isso no meu negócio
+  </button>
+
+  <p style="font-size:13px;opacity:.85;margin-top:10px;">
+    ⚠️ Poucos projetos por semana
+  </p>
+</div>
+
+</div>
+
+<div id="demoViewer" style="display:none;padding:20px;">
+  <button onclick="closeDemo()">Voltar</button>
+  <div id="demoScreen">Carregando...</div>
+</div>
+<script>
+let demos = [
+  { id:1, name:'Hamburgueria', icon:'🍔' },
+  { id:2, name:'Produto Digital', icon:'🚀' },
+  { id:3, name:'Instagram', icon:'📸' },
+  { id:4, name:'WhatsApp', icon:'💬' }
+];
+
+function renderDemosGrid(){
+  document.getElementById('demosGrid').innerHTML = demos.map(d=>`
+    <div class="demo-card" onclick="openDemo(${d.id})">
+      <div class="demo-card-img" style="background:#2F4F3F">${d.icon}</div>
+      <div class="demo-card-body">
+        <strong>${d.name}</strong>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openDemo(id){
+  document.getElementById('demoViewer').style.display='block';
+  document.getElementById('demoScreen').innerHTML='Carregando...';
+
+  setTimeout(()=>{
+    document.getElementById('demoScreen').innerHTML =
+      "<h2>Preview do sistema</h2><p>Aqui entraria a demo completa.</p>";
+  },400);
+}
+
+function closeDemo(){
+  document.getElementById('demoViewer').style.display='none';
+}
+
+function openWhatsapp(){
+  const msg = encodeURIComponent(
+    "Fala! Vi o site e quero aumentar os pedidos do meu negócio. Como funciona?"
+  );
+  window.open(`https://wa.me/5543999999999?text=${msg}`,'_blank');
+}
+
+renderDemosGrid();
+</script>
+
+</body>
+</html>
